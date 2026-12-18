@@ -82,6 +82,10 @@ enum Repairer {
         let done = lines.filter { $0.hasPrefix("DONE:") }.map { doneText(String($0.dropFirst(5))) }
         let errs = lines.filter { $0.hasPrefix("ERR:") }.map { errText(String($0.dropFirst(4))) }
         if out.contains("STATUS:ok") {
+            // 通知系统重新登记这个 App，Finder 才会显示正确图示
+            if path.hasSuffix(".app") {
+                _ = run("/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", ["-f", path])
+            }
             return .ok(done.isEmpty ? L("No problems found, ready to open") : done.joined(separator: " · "))
         }
         return .failed(errs.isEmpty ? L("Unknown error") : errs.joined(separator: L("; ")))
@@ -92,6 +96,7 @@ enum Repairer {
         case "quarantine": return L("Quarantine flag removed")
         case "exec": return L("Execute permission restored")
         case "sign": return L("Re-signed")
+        case "icon": return L("Icon restored")
         default: return code
         }
     }

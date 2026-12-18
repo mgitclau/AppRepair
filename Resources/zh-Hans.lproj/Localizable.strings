@@ -29,3 +29,4 @@
 "Settings" = "去设置";
 "Waiting" = "等待修复";
 "Blocked by macOS: allow this app in \"App Management\", then try again" = "系统拦截了修改：请在「App 管理」里允许本程序，然后重试";
+"Icon restored" = "已恢复图标";
