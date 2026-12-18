@@ -85,3 +85,7 @@ What it does: removes the quarantine flag (`xattr -cr`), restores execute permis
 ```
 
 Requires Xcode command-line tools, macOS 13+. Universal (Apple silicon + Intel).
+
+---
+
+License: [MIT](LICENSE)
